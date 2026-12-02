@@ -86,7 +86,6 @@ Recommends:
  net-tools,
  netbase,
  netcat-openbsd,
- netplan.io,
  nftables,
  nmap,
  ntfs-3g,
