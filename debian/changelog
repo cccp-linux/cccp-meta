@@ -1,3 +1,9 @@
+cccp-meta (1.7) unstable; urgency=medium
+
+  * d/control: recommend fwupd
+
+ -- Dimitry Ishenko <dimitry.ishenko@gmail.com>  Wed, 02 Dec 2026 15:59:38 -0500
+
 cccp-meta (1.6) unstable; urgency=medium
 
   * Revert "d/control: fix deps"
