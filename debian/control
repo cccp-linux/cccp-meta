@@ -139,6 +139,8 @@ Recommends:
  firmware-mediatek,
  firmware-nvidia-graphics,
  firmware-realtek,
+ fwupd,
+ fwupd-signed,
  intel-microcode,
  shim-signed,
  systemd-boot-efi-signed,
