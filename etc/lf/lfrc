@@ -42,7 +42,7 @@ cmd insert-path &{{
 }}
 
 cmd on-cd &/etc/lf/on-cd "$id"
-cmd on-quit $/etc/lf/on-quit "$id"
+cmd on-quit &/etc/lf/on-quit "$id"
 
 cmd open ${{
     mime=$(mimetype -Lb "$f"); mime="${mime#application/}"; mime="${mime#x-}"; mime="${mime#vnd.}"
