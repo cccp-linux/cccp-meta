@@ -67,6 +67,7 @@ Recommends:
  bzip2,
  command-not-found,
  cpio,
+ cryptsetup-bin,
  exfatprogs,
  fscrypt,
  fzf,
