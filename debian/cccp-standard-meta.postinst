@@ -1,27 +1,23 @@
 #!/bin/sh
 set -e
 
-case "$1" in
-    configure)
-        mkdir -p /etc/bashrc.d /etc/skel/.bashrc.d /etc/skel/.profile.d
+if [ "$1" = "configure" ]; then
 
-        dpkg-divert --package cccp-standard-meta --add --rename \
-            --divert /etc/bashrc.d/10-distrib.sh /etc/bash.bashrc
+    mkdir -p /etc/bashrc.d /etc/skel/.bashrc.d /etc/skel/.profile.d
 
-        dpkg-divert --package cccp-standard-meta --add --rename \
-            --divert /etc/skel/.bashrc.d/10-distrib.sh /etc/skel/.bashrc
-        dpkg-divert --package cccp-standard-meta --add --rename \
-            --divert /etc/skel/.profile.d/10-distrib.sh /etc/skel/.profile
+    dpkg-divert --package cccp-standard-meta --add --rename \
+        --divert /etc/bashrc.d/10-distrib.sh /etc/bash.bashrc
 
-        cp /usr/share/cccp-meta/etc.bashrc /etc/bash.bashrc
-        cp /usr/share/cccp-meta/skel.bashrc /etc/skel/.bashrc
-        cp /usr/share/cccp-meta/skel.profile /etc/skel/.profile
-    ;;
+    dpkg-divert --package cccp-standard-meta --add --rename \
+        --divert /etc/skel/.bashrc.d/10-distrib.sh /etc/skel/.bashrc
+    dpkg-divert --package cccp-standard-meta --add --rename \
+        --divert /etc/skel/.profile.d/10-distrib.sh /etc/skel/.profile
 
-    abort-upgrade|abort-remove|abort-deconfigure|triggered) ;;
+    cp /usr/share/cccp-meta/etc.bashrc /etc/bash.bashrc
+    cp /usr/share/cccp-meta/skel.bashrc /etc/skel/.bashrc
+    cp /usr/share/cccp-meta/skel.profile /etc/skel/.profile
 
-    *) echo "postinst called with unknown argument '$1'" >&2 ; exit 1 ;;
-esac
+fi
 
 #DEBHELPER#
 
