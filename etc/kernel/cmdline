@@ -1,1 +1,1 @@
-ro quiet splash root=LABEL=rootfs net.ifnames=0 vt.cur_default=3
+ro root=LABEL=rootfs net.ifnames=0 vt.cur_default=3
