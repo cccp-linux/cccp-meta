@@ -1,3 +1,17 @@
+cccp-meta (2.1) unstable; urgency=medium
+
+  * cccp-standard-meta: install logind tweaks
+  * cccp-standard-meta: install journald tweak
+  * cccp-boot-meta: add missing install
+  * cccp-boot-meta: install kernel-img.conf
+  * cccp-boot-meta: generate fstab
+  * cccp-standard-meta: configure locales
+  * cccp-standard-meta: preserve user changes
+  * cccp-standard-meta: simplify
+  * Revert "Add d/postinst to generate locales and fstab"
+
+ -- Dimitry Ishenko <dimitry.ishenko@gmail.com>  Mon, 21 Dec 2026 14:52:34 -0500
+
 cccp-meta (2.0) unstable; urgency=medium
 
   * Add d/postinst to generate locales and fstab
