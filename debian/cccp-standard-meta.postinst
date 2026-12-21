@@ -18,6 +18,12 @@ if [ "$1" = "configure" ] || [ "$1" = "abort-remove" ]; then
     divert /etc/skel/.profile /etc/skel/.profile.d/10-distrib.sh skel.profile
 fi
 
+if [ "$1" = "configure" ] && [ -z "$2" ]; then
+    echo "en_US.UTF-8 UTF-8" > /etc/locale.gen
+    locale-gen
+    update-locale LANG=en_US.UTF-8
+fi
+
 #DEBHELPER#
 
 exit 0
