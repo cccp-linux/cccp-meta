@@ -1,5 +1,6 @@
 etc/lf
 etc/skel
+etc/systemd
 etc/DIR_COLORS
 etc/synchro.conf
 usr
