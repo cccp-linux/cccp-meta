@@ -51,6 +51,7 @@ Depends:
  systemd-sysv,
  time,
  tzdata,
+ ucf,
  ubuntu-keyring,
  udev,
  usbutils,

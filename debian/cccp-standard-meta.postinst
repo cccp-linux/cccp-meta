@@ -1,22 +1,21 @@
 #!/bin/sh
 set -e
 
-if [ "$1" = "configure" ]; then
+divert()
+{
+    dpkg-divert --package cccp-standard-meta --add --rename --divert "$2" "$1"
+    ucf --package cccp-standard-meta --debconf-ok "/usr/share/cccp-meta/$3" "$1"
+    ucfr cccp-standard-meta "$1"
+}
+
+if [ "$1" = "configure" ] || [ "$1" = "abort-remove" ]; then
+    . /usr/share/debconf/confmodule
 
     mkdir -p /etc/bashrc.d /etc/skel/.bashrc.d /etc/skel/.profile.d
 
-    dpkg-divert --package cccp-standard-meta --add --rename \
-        --divert /etc/bashrc.d/10-distrib.sh /etc/bash.bashrc
-
-    dpkg-divert --package cccp-standard-meta --add --rename \
-        --divert /etc/skel/.bashrc.d/10-distrib.sh /etc/skel/.bashrc
-    dpkg-divert --package cccp-standard-meta --add --rename \
-        --divert /etc/skel/.profile.d/10-distrib.sh /etc/skel/.profile
-
-    cp /usr/share/cccp-meta/etc.bashrc /etc/bash.bashrc
-    cp /usr/share/cccp-meta/skel.bashrc /etc/skel/.bashrc
-    cp /usr/share/cccp-meta/skel.profile /etc/skel/.profile
-
+    divert /etc/bash.bashrc /etc/bashrc.d/10-distrib.sh etc.bashrc
+    divert /etc/skel/.bashrc /etc/skel/.bashrc.d/10-distrib.sh skel.bashrc
+    divert /etc/skel/.profile /etc/skel/.profile.d/10-distrib.sh skel.profile
 fi
 
 #DEBHELPER#

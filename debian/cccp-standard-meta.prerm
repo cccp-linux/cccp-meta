@@ -1,12 +1,21 @@
 #!/bin/sh
 set -e
 
-if [ "$1" = "remove" ]; then
-    rm -f /etc/bash.bashrc /etc/skel/.bashrc /etc/skel/.profile
+restore()
+{
+    # make sure it's ours
+    if [ "$(dpkg-divert --listpackage "$1")" = cccp-standard-meta ]; then
+        rm -f "$1" "$1".ucf-*
+        dpkg-divert --package cccp-standard-meta --remove --rename "$1"
+    fi
+    ucf --purge "$1"
+    ucfr --purge cccp-standard-meta "$1"
+}
 
-    dpkg-divert --package cccp-standard-meta --remove --rename /etc/bash.bashrc
-    dpkg-divert --package cccp-standard-meta --remove --rename /etc/skel/.bashrc
-    dpkg-divert --package cccp-standard-meta --remove --rename /etc/skel/.profile
+if [ "$1" = "remove" ]; then
+    restore /etc/bash.bashrc
+    restore /etc/skel/.bashrc
+    restore /etc/skel/.profile
 
     rmdir /etc/bashrc.d /etc/skel/.bashrc.d /etc/skel/.profile.d 2>/dev/null || true
 fi
