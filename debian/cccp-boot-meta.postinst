@@ -1,0 +1,17 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = "configure" ] && [ -z "$2" ]; then
+    cat >/etc/fstab <<EOF
+# <source>      <target>        <type>  <options>                   <dump>  <pass>
+
+LABEL=rootfs    /               ext4    noatime,errors=remount-ro   0       1
+LABEL=efi       /boot/efi       vfat    noatime,umask=0077          0       2
+
+#swapfile       none            swap    sw                          0       0
+EOF
+fi
+
+#DEBHELPER#
+
+exit 0
