@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE pam_mount SYSTEM "pam_mount.conf.xml.dtd">
+<pam_mount>
+    <debug enable="0" />
+
+    <!-- requires ofl from hxtools -->
+    <logout wait="500000" hup="0" term="1" kill="1" />
+
+    <mkmountpoint enable="1" remove="true" />
+    <mntoptions allow="nosuid,nodev,loop,encryption,fsck,nonempty,allow_root,allow_other" />
+    <mntoptions require="nosuid,nodev" />
+<!--
+    <volume user="..." mountpoint="~" options="noatime,nodev,nosuid" ignoresource="1"
+        path="/dev/disk/by-uuid/..."
+    />
+-->
+</pam_mount>

@@ -14,10 +14,11 @@ restore()
 
 if [ "$1" = "remove" ]; then
     restore /etc/bash.bashrc
+    restore /etc/security/pam_mount.conf.xml
     restore /etc/skel/.bashrc
     restore /etc/skel/.profile
 
-    rmdir /etc/bashrc.d /etc/skel/.bashrc.d /etc/skel/.profile.d 2>/dev/null || true
+    rmdir /etc/bashrc.d /etc/security /etc/skel/.bashrc.d /etc/skel/.profile.d 2>/dev/null || true
 fi
 
 #DEBHELPER#
