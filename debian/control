@@ -70,7 +70,6 @@ Recommends:
  cpio,
  cryptsetup-bin,
  exfatprogs,
- fscrypt,
  fzf,
  genisoimage,
  highlight,
