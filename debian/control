@@ -107,6 +107,7 @@ Recommends:
  systemd-resolved,
  systemd-timesyncd,
  telnet,
+ tmux,
  trace-cmd,
  udftools,
  ufw,

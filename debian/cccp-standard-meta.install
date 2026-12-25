@@ -3,4 +3,5 @@ etc/skel
 etc/systemd
 etc/DIR_COLORS
 etc/synchro.conf
+etc/tmux.conf
 usr
