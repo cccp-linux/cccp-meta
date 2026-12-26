@@ -117,6 +117,8 @@ Recommends:
  whiptail,
  xz-utils,
  zip,
+Breaks: term-meta (<< 2.0)
+Replaces: term-meta (<< 2.0)
 Description: Standard set of CCCP Linux packages
  Copy the following into your home dir:
  * /etc/skel/.bashrc
