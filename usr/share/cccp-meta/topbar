@@ -1,5 +1,30 @@
-#!/bin/sh
+#!/bin/bash
 
-if [ -z "$XDG_CURRENT_DESKTOP" ]; then
+drain=(󱃍 󰂎 󰁺 󰁻 󰁼 󰁽 󰁾 󰁿 󰂀 󰂁 󰂂 󰁹)
+charge=(󰢟 󰢟 󰢜 󰂆 󰂇 󰂈 󰢝 󰂉 󰢞 󰂊 󰂋 󰂅)
+batt=/sys/class/power_supply/${TMUX_TOPBAR_BATT:-BAT0}
+
+if [[ -z "$XDG_CURRENT_DESKTOP" ]]; then
+
     printf "#[fg=%s,bg=%s] #[fg=#909090]%s " "$1" "$2" "$(date +'%a %b %d, %H:%M')"
+
+    capacity=$(<"$batt/capacity")
+    status=$(<"$batt/status")
+
+    if [[ -n "$status" ]]; then
+        id=$((capacity * (${#drain[@]} - 1) / 100))
+
+          if (( capacity <= 15 )); then color="#ff0000"
+        elif (( capacity <= 35 )); then color="yellow"
+        elif (( capacity >= 99 )); then color="green"
+        else color="#909090"
+        fi
+
+        case "$status" in
+            Charging) icon="${charge[$id]}";;
+            *) icon="${drain[$id]}";;
+        esac
+
+        printf "#[fg=%s]%s %s " "$color" "$icon" "$capacity"
+    fi
 fi
